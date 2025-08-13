@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Timer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: white;
+            color: black;
+            font-family: 'Fira Sans', sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        .timer {
+            font-size: 2em;
+            margin: 20px 0;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Meeting Timer</h1>
+    <div class="timer">
+        Time Remaining: <span id="remaining">90:00</span><br>
+        Time Spent: <span id="spent">0:00</span>
+    </div>
+    <button onclick="startTimer()">Start</button>
+    <button onclick="stopTimer()">Stop</button>
+    <button onclick="resetTimer()">Reset</button>
+
+    <script>
+        let totalSeconds = 90 * 60; // 90 minutes
+        let remainingSeconds = totalSeconds;
+        let spentSeconds = 0;
+        let timerInterval = null;
+        let running = false;
+
+        function updateDisplay() {
+            document.getElementById('remaining').textContent = 
+                Math.floor(remainingSeconds / 60) + ':' + String(remainingSeconds % 60).padStart(2, '0');
+            document.getElementById('spent').textContent = 
+                Math.floor(spentSeconds / 60) + ':' + String(spentSeconds % 60).padStart(2, '0');
+        }
+
+        function startTimer() {
+            if (!running) {
+                running = true;
+                timerInterval = setInterval(() => {
+                    if (remainingSeconds > 0) {
+                        remainingSeconds--;
+                        spentSeconds++;
+                        updateDisplay();
+                    } else {
+                        stopTimer();
+                        alert("Time's up!");
+                    }
+                }, 1000);
+            }
+        }
+
+        function stopTimer() {
+            running = false;
+            clearInterval(timerInterval);
+        }
+
+        function resetTimer() {
+            stopTimer();
+            remainingSeconds = totalSeconds;
+            spentSeconds = 0;
+            updateDisplay();
+        }
+
+        // Initialize display
+        updateDisplay();
+    </script>
+</body>
+</html>
